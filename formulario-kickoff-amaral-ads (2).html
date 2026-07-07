@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kick-off de Estruturação Digital — amaral.ads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --preto: #0D000D;
+    --preto-2: #160817;
+    --preto-3: #1F0F22;
+    --ciano: #00D4FF;
+    --vermelho: #FF2D2D;
+    --prata: #A0A0A0;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--preto);
+    color:#EDEDEF;
+    font-family:'Inter',sans-serif;
+    font-weight:300;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:48px 20px 80px;
+    position:relative;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:'';
+    position:fixed;
+    top:-20%;
+    left:50%;
+    transform:translateX(-50%);
+    width:900px;
+    height:900px;
+    background:radial-gradient(circle, rgba(0,212,255,0.08) 0%, rgba(0,212,255,0) 70%);
+    pointer-events:none;
+    z-index:0;
+  }
+  h1,h2,h3{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    margin:0;
+  }
+  .wrap{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:720px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:36px;
+  }
+  .brand-mark{
+    width:10px;height:10px;
+    background:var(--ciano);
+    box-shadow:0 0 0 1px rgba(0,212,255,0.3);
+  }
+  .brand-name{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--prata);
+  }
+  .brand-name span{color:var(--ciano);}
+
+  .frame{
+    position:relative;
+    background:var(--preto-2);
+    border:1px solid rgba(160,160,160,0.15);
+    padding:44px 40px;
+  }
+  .frame::before, .frame::after,
+  .frame .corner-br, .frame .corner-bl{
+    content:'';
+    position:absolute;
+    width:18px;height:18px;
+    border-color:var(--ciano);
+    border-style:solid;
+    border-width:0;
+  }
+  .frame::before{ top:-1px; left:-1px; border-top-width:2px; border-left-width:2px; }
+  .frame::after{ top:-1px; right:-1px; border-top-width:2px; border-right-width:2px; }
+  .corner-bl{ bottom:-1px; left:-1px; border-bottom-width:2px; border-left-width:2px; }
+  .corner-br{ bottom:-1px; right:-1px; border-bottom-width:2px; border-right-width:2px; }
+
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--vermelho);
+    font-weight:500;
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:6px;height:6px;
+    background:var(--vermelho);
+    border-radius:50%;
+    display:inline-block;
+  }
+  h1.title{
+    font-size:28px;
+    line-height:1.25;
+    color:#fff;
+    margin-bottom:10px;
+  }
+  .subtitle{
+    font-size:14px;
+    color:var(--prata);
+    line-height:1.6;
+    margin-bottom:0;
+  }
+
+  .progress-shell{
+    margin:32px 0 40px;
+  }
+  .progress-track{
+    display:flex;
+    gap:5px;
+    margin-bottom:10px;
+  }
+  .progress-seg{
+    height:3px;
+    flex:1;
+    background:rgba(160,160,160,0.2);
+    position:relative;
+    overflow:hidden;
+  }
+  .progress-seg.done, .progress-seg.active{ background:var(--ciano); }
+  .progress-meta{
+    display:flex;
+    justify-content:space-between;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--prata);
+  }
+  .progress-meta b{ color:var(--ciano); font-weight:500; }
+
+  .step{ display:none; }
+  .step.active{ display:block; animation:fade .35s ease; }
+  @keyframes fade{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  .step-title{
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ciano);
+    margin-bottom:4px;
+  }
+  .step-head{
+    font-size:21px;
+    color:#fff;
+    margin-bottom:6px;
+  }
+  .step-help{
+    font-size:13px;
+    color:var(--prata);
+    line-height:1.6;
+    margin-bottom:28px;
+  }
+
+  .field{ margin-bottom:22px; }
+  .field label{
+    display:block;
+    font-size:12px;
+    letter-spacing:0.03em;
+    color:#D8D8DA;
+    margin-bottom:8px;
+    font-weight:400;
+  }
+  .field label .req{ color:var(--vermelho); margin-left:2px; }
+  .field .hint{
+    font-size:11px;
+    color:var(--prata);
+    margin-top:6px;
+    line-height:1.5;
+  }
+  input[type=text], input[type=tel], input[type=email], input[type=url], textarea, select{
+    width:100%;
+    background:var(--preto);
+    border:1px solid rgba(160,160,160,0.25);
+    color:#fff;
+    font-family:'Inter',sans-serif;
+    font-weight:300;
+    font-size:14px;
+    padding:12px 14px;
+    outline:none;
+    transition:border-color .2s;
+  }
+  textarea{ resize:vertical; min-height:80px; line-height:1.6; }
+  input:focus, textarea:focus, select:focus{
+    border-color:var(--ciano);
+  }
+  input::placeholder, textarea::placeholder{ color:#5A5A5D; }
+  select{ appearance:none; -webkit-appearance:none; }
+  select option{ background:var(--preto); }
+
+  .row2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:560px){ .row2{ grid-template-columns:1fr; } }
+
+  .radio-group, .check-group{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .pill{
+    border:1px solid rgba(160,160,160,0.3);
+    padding:9px 16px;
+    font-size:13px;
+    color:var(--prata);
+    cursor:pointer;
+    user-select:none;
+    transition:all .15s;
+  }
+  .pill:hover{ border-color:var(--ciano); color:#fff; }
+  .pill.selected{
+    border-color:var(--ciano);
+    background:rgba(0,212,255,0.1);
+    color:var(--ciano);
+  }
+  .pill input{ display:none; }
+
+  .nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:36px;
+    padding-top:24px;
+    border-top:1px solid rgba(160,160,160,0.15);
+  }
+  button{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:500;
+    font-size:13px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    padding:13px 26px;
+    cursor:pointer;
+    border:1px solid transparent;
+    background:none;
+    transition:all .15s;
+  }
+  .btn-primary{
+    background:var(--ciano);
+    color:#00232B;
+    border-color:var(--ciano);
+  }
+  .btn-primary:hover{ background:#33DEFF; }
+  .btn-ghost{
+    color:var(--prata);
+    border-color:rgba(160,160,160,0.3);
+  }
+  .btn-ghost:hover{ color:#fff; border-color:#fff; }
+  .btn-ghost:disabled{ opacity:0.3; cursor:not-allowed; }
+  .btn-ghost:disabled:hover{ color:var(--prata); border-color:rgba(160,160,160,0.3); }
+
+  .draft-note{
+    font-size:11px;
+    color:var(--prata);
+    text-align:center;
+    margin-top:16px;
+    min-height:14px;
+  }
+  .draft-note.on{ color:var(--ciano); }
+
+  .summary-block{
+    margin-bottom:22px;
+  }
+  .summary-block h3{
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ciano);
+    margin-bottom:10px;
+    padding-bottom:8px;
+    border-bottom:1px solid rgba(160,160,160,0.15);
+  }
+  .summary-row{
+    display:flex;
+    gap:14px;
+    font-size:13px;
+    padding:6px 0;
+    line-height:1.5;
+  }
+  .summary-row .k{
+    color:var(--prata);
+    min-width:180px;
+    flex-shrink:0;
+  }
+  .summary-row .v{ color:#EDEDEF; }
+  .summary-row .v.empty{ color:#5A5A5D; font-style:italic; }
+
+  .final-actions{ display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; }
+  .final-actions button{ flex:1; min-width:160px; }
+  .copy-ok{
+    font-size:12px;
+    color:var(--ciano);
+    text-align:center;
+    margin-top:12px;
+    height:14px;
+  }
+
+  .restore-banner{
+    background:rgba(0,212,255,0.08);
+    border:1px solid rgba(0,212,255,0.3);
+    padding:14px 18px;
+    font-size:13px;
+    color:#D8D8DA;
+    margin-bottom:24px;
+    display:none;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .restore-banner.show{ display:flex; }
+  .restore-banner button{ padding:8px 16px; font-size:11px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand">
+    <div class="brand-mark"></div>
+    <div class="brand-name">amaral<span>.ads</span></div>
+  </div>
+
+  <div class="restore-banner" id="restoreBanner">
+    <span>Encontramos um preenchimento anterior salvo neste navegador.</span>
+    <button class="btn-ghost" id="restoreBtn" type="button">Continuar de onde parei</button>
+  </div>
+
+  <div class="frame">
+    <div class="corner-bl"></div>
+    <div class="corner-br"></div>
+
+    <div class="eyebrow">Kick-off de projeto</div>
+    <h1 class="title">Estruturação Digital — Formulário de Início</h1>
+    <p class="subtitle">Estas informações formam a base do diagnóstico e do plano de ação. Preencha com o máximo de detalhe possível — leva cerca de 8 minutos.</p>
+
+    <div class="progress-shell">
+      <div class="progress-track" id="progressTrack"></div>
+      <div class="progress-meta">
+        <span>Etapa <b id="stepNow">1</b> de <b id="stepTotal">8</b></span>
+        <span id="stepLabel">Sobre o negócio</span>
+      </div>
+    </div>
+
+    <form id="kickoffForm">
+
+      <!-- STEP 1 -->
+      <div class="step active" data-step="1">
+        <div class="step-title">01 — Empresa</div>
+        <div class="step-head">Sobre o negócio</div>
+        <p class="step-help">Dados básicos para identificar a empresa e o segmento de atuação.</p>
+
+        <div class="field">
+          <label>Nome do negócio<span class="req">*</span></label>
+          <input type="text" name="nomeNegocio" placeholder="Ex.: Farolete Casa de Peças" required>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>Segmento de atuação<span class="req">*</span></label>
+            <input type="text" name="segmento" placeholder="Ex.: Autopeças, saúde, jurídico..." required>
+          </div>
+          <div class="field">
+            <label>Tempo de mercado</label>
+            <input type="text" name="tempoMercado" placeholder="Ex.: 8 anos">
+          </div>
+        </div>
+        <div class="field">
+          <label>Endereço completo</label>
+          <input type="text" name="endereco" placeholder="Rua, número, bairro, cidade/UF">
+        </div>
+        <div class="field">
+          <label>Site atual (se houver)</label>
+          <input type="url" name="siteAtual" placeholder="https://...">
+          <div class="hint">Inclua também links de plataformas gratuitas (UENI, Linktree, etc.), se existirem.</div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step" data-step="2">
+        <div class="step-title">02 — Contato</div>
+        <div class="step-head">Responsável pelo projeto</div>
+        <p class="step-help">Quem vai validar entregas e tomar decisões ao longo do projeto.</p>
+
+        <div class="row2">
+          <div class="field">
+            <label>Nome do responsável<span class="req">*</span></label>
+            <input type="text" name="respNome" required>
+          </div>
+          <div class="field">
+            <label>Cargo / função</label>
+            <input type="text" name="respCargo" placeholder="Ex.: Sócio-proprietário">
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>WhatsApp<span class="req">*</span></label>
+            <input type="tel" name="respWhats" placeholder="(31) 9xxxx-xxxx" required>
+          </div>
+          <div class="field">
+            <label>E-mail</label>
+            <input type="email" name="respEmail" placeholder="nome@empresa.com">
+          </div>
+        </div>
+        <div class="field">
+          <label>Melhor horário e canal para contato</label>
+          <input type="text" name="respHorario" placeholder="Ex.: WhatsApp, das 9h às 18h">
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step" data-step="3">
+        <div class="step-title">03 — Acessos</div>
+        <div class="step-head">Plataformas e credenciais</div>
+        <p class="step-help">Não é necessário enviar senhas por aqui — combine o envio seguro por WhatsApp ou e-mail à parte. Aqui, apenas confirme o que já existe.</p>
+
+        <div class="field">
+          <label>Google Meu Negócio</label>
+          <div class="radio-group" data-name="gmn"></div>
+        </div>
+        <div class="field">
+          <label>E-mail vinculado ao Google Meu Negócio</label>
+          <input type="email" name="gmnEmail" placeholder="e-mail administrador">
+        </div>
+        <div class="field">
+          <label>Instagram</label>
+          <input type="text" name="instaUser" placeholder="@usuario">
+        </div>
+        <div class="field">
+          <label>Facebook</label>
+          <input type="text" name="facebookPagina" placeholder="Link da página (se houver)">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>Domínio próprio?</label>
+            <div class="radio-group" data-name="dominio"></div>
+          </div>
+          <div class="field">
+            <label>Quem administra a hospedagem/domínio</label>
+            <input type="text" name="hospedagem" placeholder="Ex.: Registro.br, GoDaddy, terceiro...">
+          </div>
+        </div>
+        <div class="field">
+          <label>Número do WhatsApp Business principal</label>
+          <input type="tel" name="whatsPrincipal" placeholder="(31) 9xxxx-xxxx">
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step" data-step="4">
+        <div class="step-title">04 — Identidade Visual</div>
+        <div class="step-head">Marca e material gráfico</div>
+        <p class="step-help">Se houver arquivos (logo em alta resolução, manual de marca), envie por WhatsApp ou e-mail separadamente e cite isso aqui.</p>
+
+        <div class="field">
+          <label>Já possui logo em alta resolução?</label>
+          <div class="radio-group" data-name="temLogo"></div>
+        </div>
+        <div class="field">
+          <label>Cores da marca (se definidas)</label>
+          <input type="text" name="coresMarca" placeholder="Ex.: azul #0057A0, branco, cinza">
+        </div>
+        <div class="field">
+          <label>Fontes/tipografia preferida (se houver)</label>
+          <input type="text" name="fontesMarca" placeholder="Ex.: sem preferência definida">
+        </div>
+        <div class="field">
+          <label>Referências visuais ou concorrentes com visual que admira</label>
+          <textarea name="referenciasVisuais" placeholder="Links de sites, perfis ou marcas de inspiração"></textarea>
+        </div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="step" data-step="5">
+        <div class="step-title">05 — Mercado</div>
+        <div class="step-head">Público e concorrência</div>
+        <p class="step-help">Ajuda a direcionar tom de voz, segmentação de anúncios e diferenciação de marca.</p>
+
+        <div class="field">
+          <label>Público-alvo principal</label>
+          <textarea name="publicoAlvo" placeholder="Ex.: homens 30-55 anos, donos de veículos populares, bairros próximos"></textarea>
+        </div>
+        <div class="field">
+          <label>Principais concorrentes</label>
+          <input type="text" name="concorrentes" placeholder="Nomes e, se possível, links do Instagram/GMN">
+        </div>
+        <div class="field">
+          <label>Diferenciais do negócio</label>
+          <textarea name="diferenciais" placeholder="O que faz o cliente escolher vocês em vez do concorrente"></textarea>
+        </div>
+        <div class="field">
+          <label>Produtos ou serviços mais vendidos</label>
+          <input type="text" name="produtosTop" placeholder="Os 3-5 mais relevantes para o faturamento">
+        </div>
+      </div>
+
+      <!-- STEP 6 -->
+      <div class="step" data-step="6">
+        <div class="step-title">06 — Objetivos</div>
+        <div class="step-head">Metas do projeto</div>
+        <p class="step-help">Define o que será usado como referência de sucesso ao final do trimestre.</p>
+
+        <div class="field">
+          <label>Principal objetivo com a estratégia digital</label>
+          <div class="radio-group" data-name="objetivoPrincipal"></div>
+        </div>
+        <div class="field">
+          <label>Meta para os próximos 3 meses</label>
+          <textarea name="meta3meses" placeholder="Ex.: aumentar em 20% os orçamentos via WhatsApp"></textarea>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>Ticket médio de venda</label>
+            <input type="text" name="ticketMedio" placeholder="Ex.: R$ 150,00">
+          </div>
+          <div class="field">
+            <label>Orçamento mensal disponível para anúncios</label>
+            <input type="text" name="orcamentoAds" placeholder="Ex.: R$ 800,00/mês">
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 7 -->
+      <div class="step" data-step="7">
+        <div class="step-title">07 — Conteúdo</div>
+        <div class="step-head">Material disponível</div>
+        <p class="step-help">Define o que precisa ser produzido do zero versus o que já existe e pode ser reaproveitado.</p>
+
+        <div class="field">
+          <label>Possui fotos profissionais do espaço/produtos?</label>
+          <div class="radio-group" data-name="temFotos"></div>
+        </div>
+        <div class="field">
+          <label>Possui depoimentos de clientes (texto, vídeo ou print)?</label>
+          <div class="radio-group" data-name="temDepoimentos"></div>
+        </div>
+        <div class="field">
+          <label>Disponibilidade para gravação de vídeos in loco</label>
+          <input type="text" name="disponibilidadeGravacao" placeholder="Ex.: qualquer dia útil pela manhã">
+        </div>
+        <div class="field">
+          <label>Observações finais</label>
+          <textarea name="obsFinais" placeholder="Qualquer outra informação relevante para o planejamento"></textarea>
+        </div>
+      </div>
+
+      <!-- STEP 8: REVIEW -->
+      <div class="step" data-step="8">
+        <div class="step-title">08 — Revisão</div>
+        <div class="step-head">Confira e envie</div>
+        <p class="step-help">Revise as respostas abaixo. Você pode copiar o resumo ou baixar como arquivo de texto para enviar ao estrategista.</p>
+
+        <div id="summaryOutput"></div>
+
+        <div class="final-actions">
+          <button type="button" class="btn-ghost" id="copyBtn">Copiar resumo</button>
+          <button type="button" class="btn-primary" id="downloadBtn">Baixar como .txt</button>
+        </div>
+        <div class="copy-ok" id="copyOk"></div>
+      </div>
+
+    </form>
+
+    <div class="nav">
+      <button type="button" class="btn-ghost" id="backBtn">Voltar</button>
+      <button type="button" class="btn-primary" id="nextBtn">Avançar</button>
+    </div>
+    <div class="draft-note" id="draftNote"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var totalSteps = 8;
+  var current = 1;
+
+  var stepLabels = ["Sobre o negócio","Contato","Acessos","Identidade visual","Mercado","Objetivos","Conteúdo","Revisão"];
+
+  var pillFields = {
+    gmn: { name:"gmn", options:["Já reivindicado","Não reivindicado","Não sei"] },
+    dominio: { name:"dominio", options:["Sim","Não","Estou providenciando"] },
+    temLogo: { name:"temLogo", options:["Sim, em alta resolução","Só em baixa resolução","Não possui"] },
+    objetivoPrincipal: { name:"objetivoPrincipal", options:["Mais vendas/orçamentos","Reconhecimento de marca","Reputação online","Recuperar espaço da concorrência"] },
+    temFotos: { name:"temFotos", options:["Sim","Não","Parcialmente"] },
+    temDepoimentos: { name:"temDepoimentos", options:["Sim","Não","Parcialmente"] }
+  };
+
+  var fieldLabels = {
+    nomeNegocio:"Nome do negócio", segmento:"Segmento", tempoMercado:"Tempo de mercado", endereco:"Endereço", siteAtual:"Site atual",
+    respNome:"Responsável", respCargo:"Cargo", respWhats:"WhatsApp", respEmail:"E-mail", respHorario:"Melhor horário/canal",
+    gmn:"Google Meu Negócio", gmnEmail:"E-mail GMN", instaUser:"Instagram", facebookPagina:"Facebook", dominio:"Domínio próprio",
+    hospedagem:"Hospedagem/domínio administrado por", whatsPrincipal:"WhatsApp principal",
+    temLogo:"Logo em alta resolução", coresMarca:"Cores da marca", fontesMarca:"Fontes preferidas", referenciasVisuais:"Referências visuais",
+    publicoAlvo:"Público-alvo", concorrentes:"Concorrentes", diferenciais:"Diferenciais", produtosTop:"Produtos/serviços top",
+    objetivoPrincipal:"Objetivo principal", meta3meses:"Meta em 3 meses", ticketMedio:"Ticket médio", orcamentoAds:"Orçamento p/ anúncios",
+    temFotos:"Fotos profissionais", temDepoimentos:"Depoimentos disponíveis", disponibilidadeGravacao:"Disponibilidade p/ gravação", obsFinais:"Observações finais"
+  };
+
+  var groupDefs = [
+    { title:"Empresa", keys:["nomeNegocio","segmento","tempoMercado","endereco","siteAtual"] },
+    { title:"Contato responsável", keys:["respNome","respCargo","respWhats","respEmail","respHorario"] },
+    { title:"Acessos e plataformas", keys:["gmn","gmnEmail","instaUser","facebookPagina","dominio","hospedagem","whatsPrincipal"] },
+    { title:"Identidade visual", keys:["temLogo","coresMarca","fontesMarca","referenciasVisuais"] },
+    { title:"Público e concorrência", keys:["publicoAlvo","concorrentes","diferenciais","produtosTop"] },
+    { title:"Objetivos e metas", keys:["objetivoPrincipal","meta3meses","ticketMedio","orcamentoAds"] },
+    { title:"Conteúdo disponível", keys:["temFotos","temDepoimentos","disponibilidadeGravacao","obsFinais"] }
+  ];
+
+  var form = document.getElementById('kickoffForm');
+
+  function buildPillGroups(){
+    Object.keys(pillFields).forEach(function(key){
+      var def = pillFields[key];
+      var container = document.querySelector('.radio-group[data-name="'+key+'"]');
+      if(!container) return;
+      def.options.forEach(function(opt){
+        var pill = document.createElement('label');
+        pill.className = 'pill';
+        var input = document.createElement('input');
+        input.type = 'radio';
+        input.name = def.name;
+        input.value = opt;
+        pill.appendChild(input);
+        pill.appendChild(document.createTextNode(opt));
+        pill.addEventListener('click', function(){
+          container.querySelectorAll('.pill').forEach(function(p){ p.classList.remove('selected'); });
+          pill.classList.add('selected');
+        });
+        container.appendChild(pill);
+      });
+    });
+  }
+  buildPillGroups();
+
+  function buildProgress(){
+    var track = document.getElementById('progressTrack');
+    track.innerHTML = '';
+    for(var i=1;i<=totalSteps;i++){
+      var seg = document.createElement('div');
+      seg.className = 'progress-seg';
+      if(i < current) seg.className += ' done';
+      if(i === current) seg.className += ' active';
+      track.appendChild(seg);
+    }
+    document.getElementById('stepNow').textContent = current;
+    document.getElementById('stepTotal').textContent = totalSteps;
+    document.getElementById('stepLabel').textContent = stepLabels[current-1];
+  }
+
+  function showStep(n){
+    document.querySelectorAll('.step').forEach(function(s){
+      s.classList.toggle('active', parseInt(s.getAttribute('data-step'),10) === n);
+    });
+    buildProgress();
+    document.getElementById('backBtn').disabled = (n === 1);
+    var nextBtn = document.getElementById('nextBtn');
+    nextBtn.textContent = (n === totalSteps) ? 'Concluir' : (n === totalSteps-1 ? 'Revisar respostas' : 'Avançar');
+    if(n === totalSteps){
+      renderSummary();
+      nextBtn.style.display = 'none';
+    } else {
+      nextBtn.style.display = 'inline-block';
+    }
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function validateStep(n){
+    var stepEl = document.querySelector('.step[data-step="'+n+'"]');
+    var required = stepEl.querySelectorAll('[required]');
+    for(var i=0;i<required.length;i++){
+      if(!required[i].value.trim()){
+        required[i].style.borderColor = 'var(--vermelho)';
+        required[i].focus();
+        return false;
+      }
+    }
+    return true;
+  }
+
+  document.getElementById('nextBtn').addEventListener('click', function(){
+    if(!validateStep(current)) return;
+    saveDraft();
+    if(current < totalSteps){
+      current++;
+      showStep(current);
+    }
+  });
+  document.getElementById('backBtn').addEventListener('click', function(){
+    if(current > 1){
+      current--;
+      showStep(current);
+    }
+  });
+
+  form.addEventListener('input', function(e){
+    if(e.target.hasAttribute('required') && e.target.value.trim()){
+      e.target.style.borderColor = '';
+    }
+  });
+
+  function getFormData(){
+    var data = {};
+    var elements = form.querySelectorAll('input, textarea, select');
+    elements.forEach(function(el){
+      if(el.type === 'radio'){
+        if(el.checked) data[el.name] = el.value;
+      } else if(el.name){
+        data[el.name] = el.value.trim();
+      }
+    });
+    return data;
+  }
+
+  function renderSummary(){
+    var data = getFormData();
+    var out = document.getElementById('summaryOutput');
+    out.innerHTML = '';
+    groupDefs.forEach(function(group){
+      var block = document.createElement('div');
+      block.className = 'summary-block';
+      var h = document.createElement('h3');
+      h.textContent = group.title;
+      block.appendChild(h);
+      group.keys.forEach(function(key){
+        var row = document.createElement('div');
+        row.className = 'summary-row';
+        var k = document.createElement('div');
+        k.className = 'k';
+        k.textContent = fieldLabels[key] || key;
+        var v = document.createElement('div');
+        var val = data[key];
+        if(val){
+          v.className = 'v';
+          v.textContent = val;
+        } else {
+          v.className = 'v empty';
+          v.textContent = 'Não informado';
+        }
+        row.appendChild(k);
+        row.appendChild(v);
+        block.appendChild(row);
+      });
+      out.appendChild(block);
+    });
+  }
+
+  function buildTextSummary(){
+    var data = getFormData();
+    var lines = [];
+    lines.push('KICK-OFF DE ESTRUTURAÇÃO DIGITAL');
+    lines.push('amaral.ads');
+    lines.push('Data: ' + new Date().toLocaleDateString('pt-BR'));
+    lines.push('');
+    groupDefs.forEach(function(group){
+      lines.push('--- ' + group.title.toUpperCase() + ' ---');
+      group.keys.forEach(function(key){
+        var val = data[key] || 'Não informado';
+        lines.push((fieldLabels[key] || key) + ': ' + val);
+      });
+      lines.push('');
+    });
+    return lines.join('\n');
+  }
+
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var text = buildTextSummary();
+    var ok = document.getElementById('copyOk');
+    navigator.clipboard.writeText(text).then(function(){
+      ok.textContent = 'Resumo copiado para a área de transferência.';
+      setTimeout(function(){ ok.textContent = ''; }, 3000);
+    }).catch(function(){
+      ok.textContent = 'Não foi possível copiar automaticamente. Selecione o texto manualmente.';
+    });
+  });
+
+  document.getElementById('downloadBtn').addEventListener('click', function(){
+    var text = buildTextSummary();
+    var data = getFormData();
+    var blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    var nomeArquivo = (data.nomeNegocio || 'kickoff').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+    a.href = url;
+    a.download = 'kickoff-' + nomeArquivo + '.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  var draftNoteEl = document.getElementById('draftNote');
+  var draftTimer = null;
+  function saveDraft(){
+    if(!window.storage){ return; }
+    var data = getFormData();
+    data.__step = current;
+    window.storage.set('kickoff-draft', JSON.stringify(data)).then(function(res){
+      if(res){
+        draftNoteEl.textContent = 'Rascunho salvo automaticamente';
+        draftNoteEl.classList.add('on');
+        if(draftTimer) clearTimeout(draftTimer);
+        draftTimer = setTimeout(function(){ draftNoteEl.textContent = ''; draftNoteEl.classList.remove('on'); }, 2000);
+      }
+    }).catch(function(){});
+  }
+
+  function applyDraft(data){
+    var elements = form.querySelectorAll('input, textarea, select');
+    elements.forEach(function(el){
+      if(el.type === 'radio'){
+        if(data[el.name] === el.value){
+          el.checked = true;
+          el.closest('.pill').classList.add('selected');
+        }
+      } else if(el.name && data[el.name] !== undefined){
+        el.value = data[el.name];
+      }
+    });
+    if(data.__step){
+      current = Math.min(Math.max(parseInt(data.__step,10)||1,1), totalSteps);
+    }
+    showStep(current);
+  }
+
+  function checkDraft(){
+    if(!window.storage){ showStep(current); return; }
+    window.storage.get('kickoff-draft').then(function(res){
+      if(res && res.value){
+        try{
+          var data = JSON.parse(res.value);
+          var banner = document.getElementById('restoreBanner');
+          banner.classList.add('show');
+          document.getElementById('restoreBtn').addEventListener('click', function(){
+            applyDraft(data);
+            banner.classList.remove('show');
+          });
+        }catch(e){}
+      }
+      showStep(current);
+    }).catch(function(){
+      showStep(current);
+    });
+  }
+
+  checkDraft();
+})();
+</script>
+</body>
+</html>
